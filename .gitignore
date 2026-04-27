@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+mobile/node_modules/
+
+# Build / cache
+dist/
+build/
+.expo/
+mobile/.expo/
+web-build/
+mobile/web-build/
+.metro-health-check*
+*.tsbuildinfo
+
+# Environnement
+.env
+.env.*
+!.env.example
+mobile/.env
+mobile/.env.*
+!mobile/.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Expo / React Native generated folders
+mobile/android/
+mobile/ios/
+*.orig.*
+
+# Secrets / certificates
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+mobile/google-services.json
+mobile/GoogleService-Info*.plist
+
+# Local tool settings
+.claude/settings.local.json
+mobile/.claude/settings.local.json
+.CLAUDE.md
+

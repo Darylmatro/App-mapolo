@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Profil utilisateur — lecture/écriture sur son propre document uniquement
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Véhicules — lecture pour tout utilisateur authentifié, écriture réservée
+    match /vehicles/{vehicleId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+
+    // Alertes — lecture/écriture pour tout utilisateur authentifié
+    match /alerts/{alertId} {
+      allow read, write: if request.auth != null;
+    }
+
+    // Métriques véhicules (temps réel, sera remplacé par MQTT)
+    match /vehicle_metrics/{vehicleId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+
+    // Trajets
+    match /trips/{tripId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+  }
+}
